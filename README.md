@@ -61,12 +61,14 @@ Connect any EspoCRM instance to Claude and manage records, relationships, attach
 
 ---
 
-## Installation
+## Local setup (stdio)
+
+Use the default `stdio` transport. Claude Code starts the Python process locally; the MCP server does not open a listening port in this mode.
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/przyszloscjestdzisiaj/espocrm-mcp.git
+git clone https://github.com/dszymanskiq/espocrm-mcp.git
 cd espocrm-mcp
 ```
 
@@ -78,30 +80,22 @@ uv sync
 
 ### 3. Generate an EspoCRM API key
 
-In your EspoCRM instance: **Admin → Users → [user] → API Key → Generate**
+In EspoCRM, create a dedicated API user and generate a key. Give that user only the permissions you need. Use a read-only role for the first connection. The server still advertises write tools; EspoCRM enforces the API user's permissions.
 
 ### 4. Register the server in Claude Code
 
-Add the following to `~/.claude/settings.json`:
+From the clone, run:
 
-```json
-{
-  "mcpServers": {
-    "espocrm": {
-      "command": "uv",
-      "args": ["run", "--directory", "/path/to/espocrm-mcp", "python", "server.py"],
-      "env": {
-        "ESPO_URL": "https://crm.yourdomain.com",
-        "ESPO_API_KEY": "your-api-key-here"
-      }
-    }
-  }
-}
+```bash
+claude mcp add --transport stdio --scope user espocrm -- \
+  uv run --directory "$PWD" python server.py
 ```
 
-Replace `/path/to/espocrm-mcp` with the absolute path to the cloned directory.
+Launch Claude Code with `ESPO_URL` and `ESPO_API_KEY` in its environment, preferably injected by a secret manager or local launcher. Use the instance's HTTPS URL, without `/api/v1`. Do not paste the key into chat, a committed config file, or the command above. Run `/mcp` inside Claude Code to check the connection, then try a narrow read such as listing five open opportunities.
 
-Restart Claude Code. The `espocrm` MCP server will appear in the tool list.
+### HTTP mode
+
+The optional `--http` flag starts Streamable HTTP. This server does **not** authenticate incoming MCP clients; the EspoCRM API key authenticates outbound requests only. Keep HTTP on a trusted local interface and do not expose it directly to the internet or an untrusted network. A remote deployment requires separate inbound authentication, TLS, and network access controls. Prefer `stdio` for local use.
 
 ---
 
@@ -147,4 +141,4 @@ Common filter types: `equals`, `notEquals`, `contains`, `startsWith`, `greaterTh
 
 ## License
 
-MIT
+[MIT](LICENSE)

@@ -20,14 +20,14 @@ classifiers = [
   "Topic :: Office/Business :: Groupware",
 ]
 dependencies = [
-  "mcp>=1.0.0",
+  "mcp>=1.0.0,<2",
   "httpx>=0.27",
 ]
 
 [project.urls]
-Homepage = "https://github.com/przyszloscjestdzisiaj/espocrm-mcp"
-Repository = "https://github.com/przyszloscjestdzisiaj/espocrm-mcp"
-Issues = "https://github.com/przyszloscjestdzisiaj/espocrm-mcp/issues"
+Homepage = "https://github.com/dszymanskiq/espocrm-mcp"
+Repository = "https://github.com/dszymanskiq/espocrm-mcp"
+Issues = "https://github.com/dszymanskiq/espocrm-mcp/issues"
 
 [build-system]
 requires = ["hatchling"]
